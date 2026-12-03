@@ -2,121 +2,134 @@
 $title = "Student List";
 ob_start();
 include("../../db/admin/student.php");
+$students = all_student();
 ?>
+
+<style>
+    .student-avatar {
+        width: 42px;
+        height: 42px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid #e9ecef;
+    }
+    #example1 th,
+    #example1 td {
+        vertical-align: middle;
+    }
+</style>
 
 <section class="content-header">
     <div class="container-fluid">
-        <div class="row mb-2">
+        <div class="row mb-2 align-items-center">
             <div class="col-sm-6">
-                <h1>Student List</h1>
+                <h1 class="m-0 font-weight-bold text-dark">Student List</h1>
+                <p class="text-muted mb-0 small">Manage student transport applications, dues, and statuses</p>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/admin/dashboard.php">Home</a></li>
                     <li class="breadcrumb-item active">Student List</li>
                 </ol>
             </div>
         </div>
-    </div><!-- /.container-fluid -->
+    </div>
 </section>
 
 <section class="content">
     <div class="container-fluid">
         <div class="row">
             <div class="col-12">
-                <div class="card">
-
-                    <!-- /.card-header -->
-                    <div class="card-body">
-                        <table id="example1" class="table table-bordered table-striped">
-                            <thead>
-                                <tr>
-                                    <th>Sl.</th>
-                                    <th>Image</th>
-                                    <th>Student ID</th>
-                                    <th>Student Name</th>
-                                    <th>Department</th>
-                                    <th>Route Name</th>
-                                    <th>Due Amount</th>
-                                    <th>Application Status</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <?php
-                                $i = 1;
-                                $students = all_student();
-
-                                if (empty($students)) {
-                                    echo '<tr><td colspan="7" class="text-center">No students found</td></tr>';
-                                } else {
-                                    foreach ($students as $row) {
-
-                                ?>
-                                        <tr>
-                                            <td><?php echo $i++; ?></td>
-                                            <td>
-                                                <?php
-                                                if(!empty($row['image'])) {
-                                                    echo '<img src="../../student/' . $row['image'] . '" alt="Student Image" width="50px">';
-                                                } else {
-                                                    echo '<img src="/admin/uploads/avatar.png" alt="Default Image" width="50px">';
-                                                }
-                                               ?>
-                                            </td>
-                                            <td><?php echo $row['student_id']; ?></td>
-                                            <td><?php echo $row['first_name'] . " " . $row['last_name']; ?></td>
-                                            <td><?php echo $row['department']  ?></td>
-                                            <td><?php echo $row['route_name']; ?></td>
-                                            <td><?php echo $due = $row['amount'] - $row['paid_amount']; ?></td>
-
-                                            <td>
-
-                                                <?php
-                                                if ($row['application_status'] == 'approved') {
-                                                    echo '<span class="badge badge-success px-2 py-1">Approved</span>';
-                                                } elseif ($row['application_status'] == 'pending') {
-                                                    echo '<span class="badge badge-warning px-2 py-1">Pending</span>';
-                                                } else {
-                                                    echo '<span class="badge badge-danger px-2 py-1">Rejected</span>';
-                                                }
-                                                ?>
-                                            </td>
-                                            <td>
-                                                <a href="./view.php?id=<?php echo $row['application_id']; ?>" class="btn btn-info"><i class="fa fa-eye"></i></a>
-                                                <a href="./edit.php?id=<?php echo $row['application_id']; ?>" class="btn btn-secondary"><i class="fa fa-pen"></i></a>
-                                                <a href="./delete.php?id=<?php echo $row['application_id']; ?>" class="btn btn-danger"><i class="fa fa-trash"></i></a>
-                                            </td>
-                                        </tr>
-                                <?php
-                                    }
-                                }
-                                ?>
-                            </tbody>
-                            <tfoot>
-                                <tr>
-                                    <th>Sl.</th>
-                                    <th>Image</th>
-                                    <th>Student ID</th>
-                                    <th>Student Name</th>
-                                    <th>Department</th>
-                                    <th>Route Name</th>
-                                    <th>Due Amount</th>
-                                    <th>Application Status</th>
-                                    <th>Action</th>
-                                </tr>
-                            </tfoot>
-                        </table>
-                        <!-- /.col -->
+                <div class="card card-outline card-primary shadow-sm" style="border-radius: 0.75rem;">
+                    <div class="card-header d-flex align-items-center justify-content-between flex-wrap">
+                        <h3 class="card-title font-weight-bold mb-0">
+                            <i class="fas fa-user-graduate text-primary mr-2"></i>All Transport Applications
+                        </h3>
+                        <div class="card-tools ml-auto">
+                            <span class="badge badge-primary badge-pill px-3 py-1">
+                                <?php echo is_array($students) ? count($students) : 0; ?> Total
+                            </span>
+                        </div>
                     </div>
-                    <!-- /.row -->
-                </div>
-                <!-- /.container-fluid -->
-            </div>
 
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="example1" class="table table-hover table-striped table-bordered mb-0">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th style="width: 55px;">Sl.</th>
+                                        <th style="width: 70px;">Photo</th>
+                                        <th>Student ID</th>
+                                        <th>Student Name</th>
+                                        <th>Department</th>
+                                        <th>Route Name</th>
+                                        <th>Due Amount</th>
+                                        <th class="text-center">Application Status</th>
+                                        <th class="text-center" style="width: 130px;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php
+                                    $i = 1;
+                                    if (empty($students)) {
+                                        echo '<tr><td colspan="9" class="text-center text-muted py-4"><i class="fas fa-inbox mr-2"></i>No students found</td></tr>';
+                                    } else {
+                                        foreach ($students as $row) {
+                                            $due = $row['amount'] - $row['paid_amount'];
+                                    ?>
+                                            <tr>
+                                                <td class="text-muted"><?php echo $i++; ?></td>
+                                                <td>
+                                                    <?php
+                                                    if (!empty($row['image'])) {
+                                                        echo '<img src="../../student/' . $row['image'] . '" alt="Student Image" class="student-avatar">';
+                                                    } else {
+                                                        echo '<img src="/admin/uploads/avatar.png" alt="Default Image" class="student-avatar">';
+                                                    }
+                                                    ?>
+                                                </td>
+                                                <td class="font-weight-semibold"><?php echo $row['student_id']; ?></td>
+                                                <td><?php echo $row['first_name'] . " " . $row['last_name']; ?></td>
+                                                <td><span class="badge badge-light border px-2 py-1"><?php echo $row['department']; ?></span></td>
+                                                <td><?php echo $row['route_name']; ?></td>
+                                                <td>
+                                                    <?php if ($due > 0): ?>
+                                                        <span class="text-danger font-weight-bold"><?php echo number_format($due); ?> Tk</span>
+                                                    <?php else: ?>
+                                                        <span class="badge badge-success badge-pill px-2 py-1">Paid</span>
+                                                    <?php endif; ?>
+                                                </td>
+                                                <td class="text-center">
+                                                    <?php
+                                                    if ($row['application_status'] == 'approved') {
+                                                        echo '<span class="badge badge-success badge-pill px-3 py-2"><i class="fas fa-check-circle mr-1"></i>Approved</span>';
+                                                    } elseif ($row['application_status'] == 'pending') {
+                                                        echo '<span class="badge badge-warning badge-pill px-3 py-2"><i class="fas fa-hourglass-half mr-1"></i>Pending</span>';
+                                                    } else {
+                                                        echo '<span class="badge badge-danger badge-pill px-3 py-2"><i class="fas fa-times-circle mr-1"></i>Rejected</span>';
+                                                    }
+                                                    ?>
+                                                </td>
+                                                <td class="text-center">
+                                                    <div class="btn-group btn-group-sm" role="group" aria-label="Student actions">
+                                                        <a href="./view.php?id=<?php echo $row['application_id']; ?>" class="btn btn-outline-info" title="View"><i class="fas fa-eye"></i></a>
+                                                        <a href="./edit.php?id=<?php echo $row['application_id']; ?>" class="btn btn-outline-secondary" title="Edit"><i class="fas fa-pen"></i></a>
+                                                        <a href="./delete.php?id=<?php echo $row['application_id']; ?>" class="btn btn-outline-danger" title="Delete"><i class="fas fa-trash"></i></a>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                    <?php
+                                        }
+                                    }
+                                    ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-    <!-- /.content -->
 </section>
 <?php
 $content = ob_get_clean();
