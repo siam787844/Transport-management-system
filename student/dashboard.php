@@ -13,7 +13,7 @@ if ($check == false) {
   $data = NULL;
   $activeRoute = null;
 } else {
-  $check['route_name'] = ($check['start_point'] == 'DSC') ? $check['end_point'] : $check['start_point'];
+  $check['route_name'] = ($check['start_point'] == 'UU') ? $check['end_point'] : $check['start_point'];
   $activeRoute = $check['route_name'];
   $data = search_shedule($activeRoute);
 }
