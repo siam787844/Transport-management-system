@@ -23,7 +23,8 @@ A web-based transport management application designed for managing transport rou
 4. Access in browser: `http://localhost/Transport-management-system`
 
 ## 👥 Team Members
-- **MD. Jahidul Islam Shihab** (Team Lead)
+- **MD. Jahidul Islam Shihab**
 - **Siam**
-- **Member 3**
-Live Demo Link: [https://uu-transport.infinityfree.io/](https://uu-transport.infinityfree.io/)
+- **Lamia**
+
+**Live Demo Link:** https://uu-transport.infinityfree.io/
