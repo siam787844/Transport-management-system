@@ -188,24 +188,24 @@ CREATE TABLE `routes` (
 --
 
 INSERT INTO `routes` (`id`, `route_name`, `start_point`, `end_point`, `distance`, `amount`, `created_at`, `updated_at`) VALUES
-(1, 'Dhanmondi - UU', 'Dhanmondi', 'UU', 16.00, 4500.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
-(2, 'Uttara Azampur - UU', 'Uttara Azampur', 'UU', 22.00, 4500.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
-(3, 'Tongi College Gate - UU', 'Tongi College Gate', 'UU', 25.00, 4500.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
-(4, 'Mirpur-10 - UU', 'Mirpur-10', 'UU', 18.00, 4500.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
-(5, 'Narayanganj Chasara - UU', 'Narayanganj Chasara', 'UU', 45.00, 4500.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
-(6, 'Savar - UU', 'Savar', 'UU', 25.00, 4500.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
-(7, 'Green Model Town-Mugdha Model Thana-Malibag - UU', 'Green Model Town-Mugdha Model Thana-Malibag', 'UU', 35.00, 4500.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
-(8, 'Employee Bus', 'Various', 'UU', 10.00, 4500.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
-(9, 'Other Bus', 'Various', 'UU', 10.00, 4500.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
-(10, 'UU - Dhanmondi', 'UU', 'Dhanmondi', 16.00, 4500.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
-(11, 'UU - Uttara Azampur', 'UU', 'Uttara Azampur', 22.00, 4500.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
-(12, 'UU - Tongi College Gate', 'UU', 'Tongi College Gate', 25.00, 4500.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
-(13, 'UU - Mirpur-10', 'UU', 'Mirpur-10', 18.00, 4500.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
-(14, 'UU - Narayanganj Chasara', 'UU', 'Narayanganj Chasara', 45.00, 4500.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
-(15, 'UU - Savar', 'UU', 'Savar', 25.00, 4500.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
-(16, 'UU - Green Model Town-Mugdha Model Thana-Malibag', 'UU', 'Green Model Town-Mugdha Model Thana-Malibag', 35.00, 4500.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
-(17, 'UU - Various', 'UU', 'Various', 10.00, 4500.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
-(18, 'UU - Various', 'UU', 'Various', 10.00, 4500.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46');
+(1, 'Dhanmondi - UU', 'Dhanmondi', 'UU', 16.00, 1250.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
+(2, 'Uttara Azampur - UU', 'Uttara Azampur', 'UU', 22.00, 1250.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
+(3, 'Tongi College Gate - UU', 'Tongi College Gate', 'UU', 25.00, 1250.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
+(4, 'Mirpur-10 - UU', 'Mirpur-10', 'UU', 18.00, 1250.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
+(5, 'Narayanganj Chasara - UU', 'Narayanganj Chasara', 'UU', 45.00, 1250.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
+(6, 'Savar - UU', 'Savar', 'UU', 25.00, 1250.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
+(7, 'Green Model Town-Mugdha Model Thana-Malibag - UU', 'Green Model Town-Mugdha Model Thana-Malibag', 'UU', 35.00, 1250.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
+(8, 'Employee Bus', 'Various', 'UU', 10.00, 1250.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
+(9, 'Other Bus', 'Various', 'UU', 10.00, 1250.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
+(10, 'UU - Dhanmondi', 'UU', 'Dhanmondi', 16.00, 1250.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
+(11, 'UU - Uttara Azampur', 'UU', 'Uttara Azampur', 22.00, 1250.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
+(12, 'UU - Tongi College Gate', 'UU', 'Tongi College Gate', 25.00, 1250.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
+(13, 'UU - Mirpur-10', 'UU', 'Mirpur-10', 18.00, 1250.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
+(14, 'UU - Narayanganj Chasara', 'UU', 'Narayanganj Chasara', 45.00, 1250.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
+(15, 'UU - Savar', 'UU', 'Savar', 25.00, 1250.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
+(16, 'UU - Green Model Town-Mugdha Model Thana-Malibag', 'UU', 'Green Model Town-Mugdha Model Thana-Malibag', 35.00, 1250.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
+(17, 'UU - Various', 'UU', 'Various', 10.00, 1250.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46'),
+(18, 'UU - Various', 'UU', 'Various', 10.00, 1250.00, '2025-04-11 06:13:46', '2025-04-11 06:13:46');
 
 -- --------------------------------------------------------
 
