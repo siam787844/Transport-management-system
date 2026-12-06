@@ -48,21 +48,35 @@ ob_start();
     border-radius: 50%;
     border: 2px solid #e9ecef;
   }
+  .page-hero-indigo {
+    background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+    color: #fff;
+    border-radius: 0.85rem;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 0.35rem 1rem rgba(79, 70, 229, 0.22);
+  }
+  .page-hero-indigo .breadcrumb {
+    background: transparent;
+    margin-bottom: 0;
+  }
+  .page-hero-indigo .breadcrumb-item a,
+  .page-hero-indigo .breadcrumb-item.active,
+  .page-hero-indigo .breadcrumb-item + .breadcrumb-item::before {
+    color: rgba(255, 255, 255, 0.88);
+  }
 </style>
 
 <div class="content-header">
   <div class="container-fluid">
-    <div class="row mb-2 align-items-center">
-      <div class="col-sm-6">
-        <h1 class="m-0 font-weight-bold text-dark">Admin Dashboard</h1>
-        <p class="text-muted mb-0 small">Overview of students, fleet, routes, and revenue</p>
+    <div class="page-hero-indigo d-flex flex-wrap align-items-center justify-content-between">
+      <div>
+        <h1 class="m-0 font-weight-bold"><i class="fas fa-tachometer-alt mr-2"></i>Admin Dashboard</h1>
+        <p class="mb-0 small" style="opacity: 0.9;">Overview of students, fleet, routes, and revenue</p>
       </div>
-      <div class="col-sm-6">
-        <ol class="breadcrumb float-sm-right">
-          <li class="breadcrumb-item"><a href="/admin/dashboard.php">Home</a></li>
-          <li class="breadcrumb-item active">Dashboard</li>
-        </ol>
-      </div>
+      <ol class="breadcrumb float-sm-right">
+        <li class="breadcrumb-item"><a href="/admin/dashboard.php">Home</a></li>
+        <li class="breadcrumb-item active">Dashboard</li>
+      </ol>
     </div>
   </div>
 </div>

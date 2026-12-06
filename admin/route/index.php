@@ -10,21 +10,40 @@ $data = all_route();
     #example1 td {
         vertical-align: middle;
     }
+    .page-hero-amber {
+        background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+        color: #fff;
+        border-radius: 0.85rem;
+        padding: 1.25rem 1.5rem;
+        box-shadow: 0 0.35rem 1rem rgba(217, 119, 6, 0.22);
+    }
+    .page-hero-amber .breadcrumb {
+        background: transparent;
+        margin-bottom: 0;
+    }
+    .page-hero-amber .breadcrumb-item a,
+    .page-hero-amber .breadcrumb-item.active,
+    .page-hero-amber .breadcrumb-item + .breadcrumb-item::before {
+        color: rgba(255, 255, 255, 0.9);
+    }
+    .route-thead th {
+        background-color: #fffbeb !important;
+        color: #92400e;
+        border-color: #fde68a !important;
+    }
 </style>
 
 <section class="content-header">
     <div class="container-fluid">
-        <div class="row mb-2 align-items-center">
-            <div class="col-sm-6">
-                <h1 class="m-0 font-weight-bold text-dark">Route List</h1>
-                <p class="text-muted mb-0 small">Manage campus transport routes, distances, and fee amounts</p>
+        <div class="page-hero-amber d-flex flex-wrap align-items-center justify-content-between">
+            <div>
+                <h1 class="m-0 font-weight-bold"><i class="fas fa-route mr-2"></i>Route List</h1>
+                <p class="mb-0 small" style="opacity: 0.92;">Manage campus transport routes, distances, and fee amounts</p>
             </div>
-            <div class="col-sm-6">
-                <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="/admin/dashboard.php">Home</a></li>
-                    <li class="breadcrumb-item active">Route List</li>
-                </ol>
-            </div>
+            <ol class="breadcrumb float-sm-right">
+                <li class="breadcrumb-item"><a href="/admin/dashboard.php">Home</a></li>
+                <li class="breadcrumb-item active">Route List</li>
+            </ol>
         </div>
     </div>
 </section>
@@ -33,16 +52,16 @@ $data = all_route();
     <div class="container-fluid">
         <div class="row">
             <div class="col-12">
-                <div class="card card-outline card-primary shadow-sm" style="border-radius: 0.75rem;">
+                <div class="card card-outline card-warning shadow-sm" style="border-radius: 0.75rem;">
                     <div class="card-header d-flex align-items-center justify-content-between flex-wrap">
                         <h3 class="card-title font-weight-bold mb-0">
-                            <i class="fas fa-route text-primary mr-2"></i>All Transport Routes
+                            <i class="fas fa-route text-warning mr-2"></i>All Transport Routes
                         </h3>
                         <div class="card-tools ml-auto d-flex align-items-center">
-                            <span class="badge badge-primary badge-pill px-3 py-1 mr-2">
+                            <span class="badge badge-warning text-dark badge-pill px-3 py-1 mr-2">
                                 <?php echo is_array($data) ? count($data) : 0; ?> Routes
                             </span>
-                            <a href="./create.php" class="btn btn-sm btn-primary">
+                            <a href="./create.php" class="btn btn-sm btn-warning text-dark font-weight-bold">
                                 <i class="fas fa-plus mr-1"></i>Add New
                             </a>
                         </div>
@@ -51,7 +70,7 @@ $data = all_route();
                     <div class="card-body">
                         <div class="table-responsive">
                             <table id="example1" class="table table-hover table-striped table-bordered mb-0">
-                                <thead class="thead-light">
+                                <thead class="route-thead">
                                     <tr>
                                         <th style="width: 55px;">Sl.</th>
                                         <th>Route Name</th>

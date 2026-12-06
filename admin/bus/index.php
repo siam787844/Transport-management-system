@@ -1,104 +1,133 @@
 <?php
 $title = "Bus List";
 ob_start();
-include ($_SERVER['DOCUMENT_ROOT'] ."/db/admin/bus.php");
+include ($_SERVER['DOCUMENT_ROOT'] . "/db/admin/bus.php");
+$busRes = all_bus();
+$data = ($busRes instanceof mysqli_result) ? mysqli_fetch_all($busRes, MYSQLI_ASSOC) : (is_array($busRes) ? $busRes : []);
 ?>
+
+<style>
+    #example1 th,
+    #example1 td {
+        vertical-align: middle;
+    }
+    .page-hero-emerald {
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        color: #fff;
+        border-radius: 0.85rem;
+        padding: 1.25rem 1.5rem;
+        box-shadow: 0 0.35rem 1rem rgba(5, 150, 105, 0.22);
+    }
+    .page-hero-emerald .breadcrumb {
+        background: transparent;
+        margin-bottom: 0;
+    }
+    .page-hero-emerald .breadcrumb-item a,
+    .page-hero-emerald .breadcrumb-item.active,
+    .page-hero-emerald .breadcrumb-item + .breadcrumb-item::before {
+        color: rgba(255, 255, 255, 0.9);
+    }
+    .bus-thead th {
+        background-color: #ecfdf5 !important;
+        color: #065f46;
+        border-color: #a7f3d0 !important;
+    }
+</style>
 
 <section class="content-header">
     <div class="container-fluid">
-        <div class="row mb-2">
-            <div class="col-sm-6">
-                <h1>Bus List</h1>
+        <div class="page-hero-emerald d-flex flex-wrap align-items-center justify-content-between">
+            <div>
+                <h1 class="m-0 font-weight-bold"><i class="fas fa-bus mr-2"></i>Bus List</h1>
+                <p class="mb-0 small" style="opacity: 0.92;">Manage fleet buses, capacities, drivers, and active status</p>
             </div>
-            <div class="col-sm-6">
-                <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item active">Bus List</li>
-                </ol>
-            </div>
+            <ol class="breadcrumb float-sm-right">
+                <li class="breadcrumb-item"><a href="/admin/dashboard.php">Home</a></li>
+                <li class="breadcrumb-item active">Bus List</li>
+            </ol>
         </div>
-    </div><!-- /.container-fluid -->
+    </div>
 </section>
 
 <section class="content">
     <div class="container-fluid">
         <div class="row">
             <div class="col-12">
-                <div class="card">
-                    <div class="card-header d-flex justify-content-end">
-                        <a href="./create.php" class="btn btn-primary">Add New</a>
+                <div class="card card-outline card-success shadow-sm" style="border-radius: 0.75rem;">
+                    <div class="card-header d-flex align-items-center justify-content-between flex-wrap">
+                        <h3 class="card-title font-weight-bold mb-0">
+                            <i class="fas fa-bus text-success mr-2"></i>All Fleet Buses
+                        </h3>
+                        <div class="card-tools ml-auto d-flex align-items-center">
+                            <span class="badge badge-success badge-pill px-3 py-1 mr-2">
+                                <?php echo count($data); ?> Buses
+                            </span>
+                            <a href="./create.php" class="btn btn-sm btn-success">
+                                <i class="fas fa-plus mr-1"></i>Add New
+                            </a>
                         </div>
-                        <!-- /.card-header -->
-                        <div class="card-body">
-                    <table id="example1" class="table table-bordered table-striped">
-                            <thead>
-                                    <tr>
-                                        <th>Sl.</th>
-                                        <th>Bus Number</th>
-                                        <th>Bus Capacity</th>
-                                        <th>Driver Name</th>
-                                        <th>Driver Contact</th>
-                                        <th>Status</th>                                      
-                                        <th>Action</th>
-                                    </tr>
-                        </thead>
-                        <tbody>
-                            <?php
-                            $i = 1;
-                            $data = all_bus();    
-                                               
-                            if (empty($data)) {
-                                echo '<tr><td colspan="7" class="text-center">No students found</td></tr>';
-                            } else {
-                                foreach ($data as $row) {                                    
-                                    ?>
-                                    <tr>
-                                        <td><?php echo $i++; ?></td>
-                                        <td><?php echo $row['bus_number']; ?></td>
-                                        <td><?php echo $row['capacity']; ?></td>
-                                        <td><?php echo $row['driver_name']; ?></td>
-                                        <td><?php echo $row['driver_phone']; ?></td>
-                                        <td>
-                                            <?php 
-                                            if( $row['status'] == 'active'){
-                                                echo '<span class="badge badge-success px-2 py-1">Active</span>';
-                                            }
-                                            elseif($row['status'] == 'maintenance'){
-                                                echo '<span class="badge badge-warning px-2 py-1">Maintenance</span>';
-                                            }
-                                            else{
-                                                echo '<span class="badge badge-danger px-2 py-1">Inactive</span>';
-                                            }
-                                             ?>
-                                        </td>
-                                        <td>                                            
-                                            <a href="./view.php?id=<?php echo $row['id']; ?>" class="btn btn-info"><i class="fa fa-eye"></i></a>
-                                            <a href="./edit.php?id=<?php echo $row['id']; ?>" class="btn btn-secondary"><i class="fa fa-pen"></i></a>                                            
-                                            <a href="./delete.php?id=<?php echo $row['id']; ?>" class="btn btn-danger"><i class="fa fa-trash"></i></a>
-                                        </td>
-                                    </tr>
-                                    <?php
-                                }
-                            }
-                            ?>
-                        </tbody>
-                        <tfoot>
-                                <tr>
-                                        <th>Sl.</th>
-                                        <th>Bus Number</th>
-                                        <th>Bus Capacity</th>
-                                        <th>Driver Name</th>
-                                        <th>Driver Contact</th>
-                                        <th>Status</th>                                      
-                                        <th>Action</th>
-                                </tr>
-                        </tfoot>
-                        </table>
-                        <!-- /.col -->
                     </div>
-                    <!-- /.row -->
+
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="example1" class="table table-hover table-striped table-bordered mb-0">
+                                <thead class="bus-thead">
+                                    <tr>
+                                        <th style="width: 55px;">Sl.</th>
+                                        <th>Bus Number</th>
+                                        <th>Bus Capacity</th>
+                                        <th>Driver Name</th>
+                                        <th>Driver Contact</th>
+                                        <th class="text-center">Status</th>
+                                        <th class="text-center" style="width: 130px;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php
+                                    $i = 1;
+                                    if (empty($data)) {
+                                        echo '<tr><td colspan="7" class="text-center text-muted py-4"><i class="fas fa-inbox mr-2"></i>No buses found</td></tr>';
+                                    } else {
+                                        foreach ($data as $row) {
+                                    ?>
+                                            <tr>
+                                                <td class="text-muted"><?php echo $i++; ?></td>
+                                                <td class="font-weight-semibold text-success"><?php echo htmlspecialchars($row['bus_number']); ?></td>
+                                                <td><span class="badge badge-light border px-2 py-1"><?php echo (int)$row['capacity']; ?> Seats</span></td>
+                                                <td><?php echo htmlspecialchars($row['driver_name']); ?></td>
+                                                <td><i class="fas fa-phone-alt text-muted mr-1 small"></i><?php echo htmlspecialchars($row['driver_phone']); ?></td>
+                                                <td class="text-center">
+                                                    <?php
+                                                    if ($row['status'] == 'active') {
+                                                        echo '<span class="badge badge-success badge-pill px-3 py-2"><i class="fas fa-check-circle mr-1"></i>Active</span>';
+                                                    } elseif ($row['status'] == 'maintenance') {
+                                                        echo '<span class="badge badge-warning badge-pill px-3 py-2"><i class="fas fa-tools mr-1"></i>Maintenance</span>';
+                                                    } else {
+                                                        echo '<span class="badge badge-danger badge-pill px-3 py-2"><i class="fas fa-times-circle mr-1"></i>Inactive</span>';
+                                                    }
+                                                    ?>
+                                                </td>
+                                                <td class="text-center">
+                                                    <div class="btn-group btn-group-sm" role="group" aria-label="Bus actions">
+                                                        <a href="./view.php?id=<?php echo $row['id']; ?>" class="btn btn-outline-info" title="View"><i class="fas fa-eye"></i></a>
+                                                        <a href="./edit.php?id=<?php echo $row['id']; ?>" class="btn btn-outline-secondary" title="Edit"><i class="fas fa-pen"></i></a>
+                                                        <a href="./delete.php?id=<?php echo $row['id']; ?>" class="btn btn-outline-danger" title="Delete"><i class="fas fa-trash"></i></a>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                    <?php
+                                        }
+                                    }
+                                    ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
-            </section>
+            </div>
+        </div>
+    </div>
+</section>
 <?php
 $content = ob_get_clean();
 include '../../layout/layout.php';

@@ -1,88 +1,142 @@
 <?php
-$title = " Shedule Bus  List";
+$title = "Schedule Bus List";
 ob_start();
 include ("../../db/admin/shedule.php");
+$schedRes = all_shedule();
+$data = ($schedRes instanceof mysqli_result) ? mysqli_fetch_all($schedRes, MYSQLI_ASSOC) : (is_array($schedRes) ? $schedRes : []);
 ?>
+
+<style>
+    #example1 th,
+    #example1 td {
+        vertical-align: middle;
+    }
+    .page-hero-purple {
+        background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
+        color: #fff;
+        border-radius: 0.85rem;
+        padding: 1.25rem 1.5rem;
+        box-shadow: 0 0.35rem 1rem rgba(109, 40, 217, 0.22);
+    }
+    .page-hero-purple .breadcrumb {
+        background: transparent;
+        margin-bottom: 0;
+    }
+    .page-hero-purple .breadcrumb-item a,
+    .page-hero-purple .breadcrumb-item.active,
+    .page-hero-purple .breadcrumb-item + .breadcrumb-item::before {
+        color: rgba(255, 255, 255, 0.9);
+    }
+    .card-purple-outline {
+        border-top: 3px solid #7c3aed !important;
+        border-radius: 0.75rem;
+    }
+    .schedule-thead th {
+        background-color: #f5f3ff !important;
+        color: #5b21b6;
+        border-color: #ddd6fe !important;
+    }
+    .btn-purple {
+        background-color: #7c3aed;
+        border-color: #7c3aed;
+        color: #fff;
+    }
+    .btn-purple:hover {
+        background-color: #6d28d9;
+        border-color: #6d28d9;
+        color: #fff;
+    }
+    .badge-purple {
+        background-color: #7c3aed;
+        color: #fff;
+    }
+</style>
 
 <section class="content-header">
     <div class="container-fluid">
-        <div class="row mb-2">
-            <div class="col-sm-6">
-                <h1> Shedule Bus  List</h1>
+        <div class="page-hero-purple d-flex flex-wrap align-items-center justify-content-between">
+            <div>
+                <h1 class="m-0 font-weight-bold"><i class="fas fa-clock mr-2"></i>Schedule Bus List</h1>
+                <p class="mb-0 small" style="opacity: 0.92;">Manage daily bus departure times, assigned drivers, and capacities</p>
             </div>
-            <div class="col-sm-6">
-                <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item active"> Shedule Bus  List</li>
-                </ol>
-            </div>
+            <ol class="breadcrumb float-sm-right">
+                <li class="breadcrumb-item"><a href="/admin/dashboard.php">Home</a></li>
+                <li class="breadcrumb-item active">Schedule Bus List</li>
+            </ol>
         </div>
-    </div><!-- /.container-fluid -->
+    </div>
 </section>
 
 <section class="content">
     <div class="container-fluid">
         <div class="row">
             <div class="col-12">
-                <div class="card">
-                    <div class="card-header d-flex justify-content-end">
-                        <a href="./create.php" class="btn btn-primary">Add New</a>
+                <div class="card card-purple-outline shadow-sm">
+                    <div class="card-header d-flex align-items-center justify-content-between flex-wrap">
+                        <h3 class="card-title font-weight-bold mb-0">
+                            <i class="fas fa-calendar-alt mr-2" style="color: #7c3aed;"></i>All Bus Schedules
+                        </h3>
+                        <div class="card-tools ml-auto d-flex align-items-center">
+                            <span class="badge badge-purple badge-pill px-3 py-1 mr-2">
+                                <?php echo count($data); ?> Schedules
+                            </span>
+                            <a href="./create.php" class="btn btn-sm btn-purple">
+                                <i class="fas fa-plus mr-1"></i>Add New
+                            </a>
                         </div>
-                        <!-- /.card-header -->
-                        <div class="card-body">
-                    <table id="example1" class="table table-bordered table-striped">
-                            <thead>
-                                    <tr>
-                                        <th>Sl.</th>
-                                        <th>Bus Number</th>
-                                        <th>Bus Capacity</th>
-                                        <th>Driver Name</th>
-                                        <th>Departure Time</th>                                                                              
-                                        <th>Action</th>
-                                    </tr>
-                        </thead>
-                        <tbody>
-                            <?php
-                            $i = 1;
-                            $data = all_shedule();   
-                                               
-                            if (empty($data)) {
-                                echo '<tr><td colspan="7" class="text-center">No students found</td></tr>';
-                            } else {
-                                foreach ($data as $row) {                                    
-                                    ?>
-                                    <tr>
-                                        <td><?php echo $i++; ?></td>
-                                        <td><?php echo $row['bus_number']; ?></td>
-                                        <td><?php echo $row['capacity']; ?></td>
-                                        <td><?php echo $row['driver_name']; ?></td>
-                                        <td><?php echo date('g:i A', timestamp: strtotime($row['departure_time'])); ?></td>
-                                        <td>                                            
-                                            <a href="./edit.php?id=<?php echo $row['id']; ?>" class="btn btn-secondary"><i class="fa fa-pen"></i></a>                                            
-                                            <a href="./delete.php?id=<?php echo $row['id']; ?>" class="btn btn-danger"><i class="fa fa-trash"></i></a>
-                                        </td>
-                                    </tr>
-                                    <?php
-                                }
-                            }
-                            ?>
-                        </tbody>
-                        <tfoot>
-                                <tr>
-                                       <th>Sl.</th>
-                                        <th>Bus Number</th>
-                                        <th>Bus Capacity</th>
-                                        <th>Driver Name</th>
-                                        <th>Departure Time</th>                                                                              
-                                        <th>Action</th>
-                                </tr>
-                        </tfoot>
-                        </table>
-                        <!-- /.col -->
                     </div>
-                    <!-- /.row -->
+
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="example1" class="table table-hover table-striped table-bordered mb-0">
+                                <thead class="schedule-thead">
+                                    <tr>
+                                        <th style="width: 55px;">Sl.</th>
+                                        <th>Bus Number</th>
+                                        <th>Bus Capacity</th>
+                                        <th>Driver Name</th>
+                                        <th>Departure Time</th>
+                                        <th class="text-center" style="width: 110px;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php
+                                    $i = 1;
+                                    if (empty($data)) {
+                                        echo '<tr><td colspan="6" class="text-center text-muted py-4"><i class="fas fa-inbox mr-2"></i>No schedules found</td></tr>';
+                                    } else {
+                                        foreach ($data as $row) {
+                                    ?>
+                                            <tr>
+                                                <td class="text-muted"><?php echo $i++; ?></td>
+                                                <td class="font-weight-semibold" style="color: #6d28d9;"><?php echo htmlspecialchars($row['bus_number']); ?></td>
+                                                <td><span class="badge badge-light border px-2 py-1"><?php echo (int)$row['capacity']; ?> Seats</span></td>
+                                                <td><?php echo htmlspecialchars($row['driver_name']); ?></td>
+                                                <td>
+                                                    <span class="badge badge-pill px-3 py-2" style="background-color: #ede9fe; color: #5b21b6;">
+                                                        <i class="far fa-clock mr-1"></i><?php echo date('g:i A', timestamp: strtotime($row['departure_time'])); ?>
+                                                    </span>
+                                                </td>
+                                                <td class="text-center">
+                                                    <div class="btn-group btn-group-sm" role="group" aria-label="Schedule actions">
+                                                        <a href="./edit.php?id=<?php echo $row['id']; ?>" class="btn btn-outline-secondary" title="Edit"><i class="fas fa-pen"></i></a>
+                                                        <a href="./delete.php?id=<?php echo $row['id']; ?>" class="btn btn-outline-danger" title="Delete"><i class="fas fa-trash"></i></a>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                    <?php
+                                        }
+                                    }
+                                    ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
-            </section>
+            </div>
+        </div>
+    </div>
+</section>
 <?php
 $content = ob_get_clean();
 include '../../layout/layout.php';

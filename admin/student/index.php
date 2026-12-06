@@ -17,21 +17,40 @@ $students = all_student();
     #example1 td {
         vertical-align: middle;
     }
+    .page-hero-blue {
+        background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+        color: #fff;
+        border-radius: 0.85rem;
+        padding: 1.25rem 1.5rem;
+        box-shadow: 0 0.35rem 1rem rgba(2, 132, 199, 0.22);
+    }
+    .page-hero-blue .breadcrumb {
+        background: transparent;
+        margin-bottom: 0;
+    }
+    .page-hero-blue .breadcrumb-item a,
+    .page-hero-blue .breadcrumb-item.active,
+    .page-hero-blue .breadcrumb-item + .breadcrumb-item::before {
+        color: rgba(255, 255, 255, 0.88);
+    }
+    .student-thead th {
+        background-color: #eff6ff !important;
+        color: #1e40af;
+        border-color: #dbeafe !important;
+    }
 </style>
 
 <section class="content-header">
     <div class="container-fluid">
-        <div class="row mb-2 align-items-center">
-            <div class="col-sm-6">
-                <h1 class="m-0 font-weight-bold text-dark">Student List</h1>
-                <p class="text-muted mb-0 small">Manage student transport applications, dues, and statuses</p>
+        <div class="page-hero-blue d-flex flex-wrap align-items-center justify-content-between">
+            <div>
+                <h1 class="m-0 font-weight-bold"><i class="fas fa-user-graduate mr-2"></i>Student List</h1>
+                <p class="mb-0 small" style="opacity: 0.9;">Manage student transport applications, dues, and statuses</p>
             </div>
-            <div class="col-sm-6">
-                <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="/admin/dashboard.php">Home</a></li>
-                    <li class="breadcrumb-item active">Student List</li>
-                </ol>
-            </div>
+            <ol class="breadcrumb float-sm-right">
+                <li class="breadcrumb-item"><a href="/admin/dashboard.php">Home</a></li>
+                <li class="breadcrumb-item active">Student List</li>
+            </ol>
         </div>
     </div>
 </section>
@@ -55,7 +74,7 @@ $students = all_student();
                     <div class="card-body">
                         <div class="table-responsive">
                             <table id="example1" class="table table-hover table-striped table-bordered mb-0">
-                                <thead class="thead-light">
+                                <thead class="student-thead">
                                     <tr>
                                         <th style="width: 55px;">Sl.</th>
                                         <th style="width: 70px;">Photo</th>
