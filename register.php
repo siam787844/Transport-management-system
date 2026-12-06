@@ -86,83 +86,175 @@ if(isset($_POST['submit'])) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Register</title>
+  <title>Register — UU Transport Portal</title>
 
-  <!-- Google Font: Source Sans Pro -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <!-- Google Font: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="/asset/plugins/fontawesome-free/css/all.min.css">
-  <!-- icheck bootstrap -->
-  <link rel="stylesheet" href="/asset/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
   <!-- Theme style -->
   <link rel="stylesheet" href="/asset/dist/css/adminlte.min.css">
+  <style>
+    body.auth-bg {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #0284c7 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      border: 0;
+      border-radius: 1.15rem;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+      overflow: hidden;
+    }
+    .auth-header {
+      background: #ffffff;
+      padding: 2rem 2rem 1rem;
+      text-align: center;
+    }
+    .auth-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 1rem;
+      background: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.85rem;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.28);
+    }
+    .auth-body {
+      padding: 1rem 2rem 2rem;
+      background: #ffffff;
+    }
+    .form-control-modern {
+      height: 44px;
+      border-radius: 0.6rem;
+      border-color: #cbd5e1;
+    }
+    .form-control-modern:focus {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.15);
+    }
+    .btn-auth-primary {
+      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+      border: 0;
+      height: 44px;
+      border-radius: 0.65rem;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+    }
+    .btn-auth-primary:hover {
+      opacity: 0.95;
+    }
+  </style>
 </head>
-<body class="register-page" style="min-height: 545.344px;">
-<div class="register-box">
-  <div class="card card-outline card-primary">
-    <div class="card-header text-center">
-      <a href="../../index2.html" class="h1"><b>Transport </b>Portal</a>
+<body class="auth-bg">
+  <div class="card auth-card">
+    <div class="auth-header">
+      <div class="auth-logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="8.5" cy="7" r="4"/>
+          <line x1="20" y1="8" x2="20" y2="14"/>
+          <line x1="23" y1="11" x2="17" y2="11"/>
+        </svg>
+      </div>
+      <h3 class="font-weight-bold text-dark mb-1">Student Registration</h3>
+      <p class="text-muted small mb-0">Create your UU Transport account to apply for a pass</p>
     </div>
-    <div class="card-body">
-      <p class="login-box-msg">Register in transport</p>
-      <?php if(isset($_SESSION['error'])): ?>
-                            <div class="alert alert-danger">
-                                <?php 
-                                    echo $_SESSION['error']; 
-                                    unset($_SESSION['error']);
-                                ?>
-                            </div>
-                        <?php endif; ?>
-      <form action="<?php echo $_SERVER['PHP_SELF']?>" method="post" class="mb-3">
 
-        <div class="input-group mb-3">
-          <input type="text" class="form-control" name="username" placeholder="Username" spellcheck="false" data-ms-editor="true">
-          <div class="input-group-append">
-            <div class="input-group-text">
-              <span class="fas fa-user"></span>
+    <div class="auth-body">
+      <?php if(isset($_SESSION['error'])): ?>
+        <div class="alert alert-danger py-2 px-3 small" style="border-radius: 0.6rem;">
+          <i class="fas fa-exclamation-circle mr-1"></i>
+          <?php
+            echo htmlspecialchars($_SESSION['error']);
+            unset($_SESSION['error']);
+          ?>
+        </div>
+      <?php endif; ?>
+      <?php if(!empty($error)): ?>
+        <div class="alert alert-danger py-2 px-3 small" style="border-radius: 0.6rem;">
+          <i class="fas fa-exclamation-circle mr-1"></i><?php echo htmlspecialchars($error); ?>
+        </div>
+      <?php endif; ?>
+
+      <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" method="post">
+        <div class="form-group">
+          <label class="small font-weight-semibold text-secondary mb-1">Username</label>
+          <div class="input-group">
+            <input type="text" class="form-control form-control-modern" name="username" placeholder="Choose a username" required autofocus>
+            <div class="input-group-append">
+              <div class="input-group-text bg-light" style="border-radius: 0 0.6rem 0.6rem 0;">
+                <span class="fas fa-user text-muted"></span>
+              </div>
             </div>
           </div>
         </div>
-        <div class="input-group mb-3">
-          <input type="email" class="form-control" placeholder="Email" name="email">
-          <div class="input-group-append">
-            <div class="input-group-text">
-              <span class="fas fa-envelope"></span>
+
+        <div class="form-group">
+          <label class="small font-weight-semibold text-secondary mb-1">Email Address</label>
+          <div class="input-group">
+            <input type="email" class="form-control form-control-modern" placeholder="you@example.com" name="email" required>
+            <div class="input-group-append">
+              <div class="input-group-text bg-light" style="border-radius: 0 0.6rem 0.6rem 0;">
+                <span class="fas fa-envelope text-muted"></span>
+              </div>
             </div>
           </div>
         </div>
-        <div class="input-group mb-3">
-          <input type="password" class="form-control" placeholder="Password"   name="password">
-          <div class="input-group-append">
-            <div class="input-group-text">
-              <span class="fas fa-lock"></span>
+
+        <div class="form-group mb-4">
+          <label class="small font-weight-semibold text-secondary mb-1">Password</label>
+          <div class="input-group">
+            <input type="password" id="registerPassword" class="form-control form-control-modern" placeholder="At least 8 characters" name="password" minlength="8" required>
+            <div class="input-group-append">
+              <button class="btn btn-light border" type="button" id="toggleRegisterPassword" style="border-radius: 0 0.6rem 0.6rem 0;" title="Show/Hide Password">
+                <span class="fas fa-eye text-muted"></span>
+              </button>
             </div>
           </div>
+          <small class="form-text text-muted">Minimum 8 characters required.</small>
         </div>
-       
-        <div class="row">         
-          <!-- /.col -->
-          <div class="col-12">
-            <button type="submit" name="submit" class="btn btn-primary btn-block">Register</button>
-          </div>
-          <!-- /.col -->
-        </div>
+
+        <button type="submit" name="submit" class="btn btn-primary btn-block btn-auth-primary mb-3">
+          <i class="fas fa-user-plus mr-1"></i>Create Account
+        </button>
       </form>
 
-      <a href="/login.php" class="text-center mt-3">I already have a account</a>
+      <div class="d-flex justify-content-between align-items-center small pt-2 border-top">
+        <a href="/index.php" class="text-secondary"><i class="fas fa-arrow-left mr-1"></i>Back to Schedules</a>
+        <a href="/login.php" class="font-weight-semibold text-primary">I already have an account</a>
+      </div>
     </div>
-    <!-- /.form-box -->
-  </div><!-- /.card -->
-</div>
-<!-- /.register-box -->
+  </div>
 
-<!-- jQuery -->
-<script src="../../plugins/jquery/jquery.min.js"></script>
-<!-- Bootstrap 4 -->
-<script src="../../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
-<!-- AdminLTE App -->
-<script src="../../dist/js/adminlte.min.js?v=3.2.0"></script>
-
-
+  <!-- jQuery -->
+  <script src="/asset/plugins/jquery/jquery.min.js"></script>
+  <!-- Bootstrap 4 -->
+  <script src="/asset/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <!-- AdminLTE App -->
+  <script src="/asset/dist/js/adminlte.min.js"></script>
+  <script>
+    document.getElementById('toggleRegisterPassword').addEventListener('click', function () {
+      var input = document.getElementById('registerPassword');
+      var icon = this.querySelector('span');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+      }
+    });
+  </script>
 </body>
 </html>
