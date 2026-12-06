@@ -7,6 +7,10 @@ $data = ($schedRes instanceof mysqli_result) ? mysqli_fetch_all($schedRes, MYSQL
 ?>
 
 <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    .content-wrapper {
+        font-family: 'Space Grotesk', sans-serif !important;
+    }
     #example1 th,
     #example1 td {
         vertical-align: middle;
@@ -50,14 +54,36 @@ $data = ($schedRes instanceof mysqli_result) ? mysqli_fetch_all($schedRes, MYSQL
         background-color: #7c3aed;
         color: #fff;
     }
+    .hero-logo-badge {
+        width: 54px;
+        height: 54px;
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        backdrop-filter: blur(6px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
 </style>
 
 <section class="content-header">
     <div class="container-fluid">
         <div class="page-hero-purple d-flex flex-wrap align-items-center justify-content-between">
-            <div>
-                <h1 class="m-0 font-weight-bold"><i class="fas fa-clock mr-2"></i>Schedule Bus List</h1>
-                <p class="mb-0 small" style="opacity: 0.92;">Manage daily bus departure times, assigned drivers, and capacities</p>
+            <div class="d-flex align-items-center" style="gap: 1rem;">
+                <div class="hero-logo-badge">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="badge badge-light mb-1 px-2 py-1" style="font-size: 0.68rem; letter-spacing: 0.05em; color: #6d28d9;">TIMETABLE</span>
+                    <h1 class="m-0 font-weight-bold">Schedule Bus List</h1>
+                    <p class="mb-0 small" style="opacity: 0.92;">Manage daily bus departure times, assigned drivers, and capacities</p>
+                </div>
             </div>
             <ol class="breadcrumb float-sm-right">
                 <li class="breadcrumb-item"><a href="/admin/dashboard.php">Home</a></li>

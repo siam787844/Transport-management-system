@@ -7,6 +7,10 @@ $data = ($busRes instanceof mysqli_result) ? mysqli_fetch_all($busRes, MYSQLI_AS
 ?>
 
 <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+    .content-wrapper {
+        font-family: 'DM Sans', sans-serif !important;
+    }
     #example1 th,
     #example1 td {
         vertical-align: middle;
@@ -32,14 +36,37 @@ $data = ($busRes instanceof mysqli_result) ? mysqli_fetch_all($busRes, MYSQLI_AS
         color: #065f46;
         border-color: #a7f3d0 !important;
     }
+    .hero-logo-badge {
+        width: 54px;
+        height: 54px;
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        backdrop-filter: blur(6px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
 </style>
 
 <section class="content-header">
     <div class="container-fluid">
         <div class="page-hero-emerald d-flex flex-wrap align-items-center justify-content-between">
-            <div>
-                <h1 class="m-0 font-weight-bold"><i class="fas fa-bus mr-2"></i>Bus List</h1>
-                <p class="mb-0 small" style="opacity: 0.92;">Manage fleet buses, capacities, drivers, and active status</p>
+            <div class="d-flex align-items-center" style="gap: 1rem;">
+                <div class="hero-logo-badge">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 6v6M16 6v6M2 12h20M6 18h12a2 2 0 0 0 2-2V6a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v10a2 2 0 0 0 2 2z"/>
+                        <circle cx="7" cy="15" r="1"/>
+                        <circle cx="17" cy="15" r="1"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="badge badge-light text-success mb-1 px-2 py-1" style="font-size: 0.68rem; letter-spacing: 0.05em;">FLEET MANAGEMENT</span>
+                    <h1 class="m-0 font-weight-bold">Bus List</h1>
+                    <p class="mb-0 small" style="opacity: 0.92;">Manage fleet buses, capacities, drivers, and active status</p>
+                </div>
             </div>
             <ol class="breadcrumb float-sm-right">
                 <li class="breadcrumb-item"><a href="/admin/dashboard.php">Home</a></li>

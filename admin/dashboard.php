@@ -23,6 +23,10 @@ ob_start();
 ?>
 
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+  .content-wrapper {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+  }
   .dashboard-stat-card {
     border-radius: 0.75rem;
     border: 0;
@@ -64,14 +68,37 @@ ob_start();
   .page-hero-indigo .breadcrumb-item + .breadcrumb-item::before {
     color: rgba(255, 255, 255, 0.88);
   }
+  .hero-logo-badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
 </style>
 
 <div class="content-header">
   <div class="container-fluid">
     <div class="page-hero-indigo d-flex flex-wrap align-items-center justify-content-between">
-      <div>
-        <h1 class="m-0 font-weight-bold"><i class="fas fa-tachometer-alt mr-2"></i>Admin Dashboard</h1>
-        <p class="mb-0 small" style="opacity: 0.9;">Overview of students, fleet, routes, and revenue</p>
+      <div class="d-flex align-items-center" style="gap: 1rem;">
+        <div class="hero-logo-badge">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <span class="badge badge-light text-primary mb-1 px-2 py-1" style="font-size: 0.7rem; letter-spacing: 0.05em;">UU TRANSPORT HUB</span>
+          <h1 class="m-0 font-weight-bold" style="letter-spacing: -0.02em;">Admin Dashboard</h1>
+          <p class="mb-0 small" style="opacity: 0.9;">Overview of students, fleet, routes, and revenue</p>
+        </div>
       </div>
       <ol class="breadcrumb float-sm-right">
         <li class="breadcrumb-item"><a href="/admin/dashboard.php">Home</a></li>

@@ -7,6 +7,10 @@ $data = ($userRes instanceof mysqli_result) ? mysqli_fetch_all($userRes, MYSQLI_
 ?>
 
 <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+    .content-wrapper {
+        font-family: 'Nunito', sans-serif !important;
+    }
     #example1 th,
     #example1 td {
         vertical-align: middle;
@@ -32,14 +36,38 @@ $data = ($userRes instanceof mysqli_result) ? mysqli_fetch_all($userRes, MYSQLI_
         color: #155e75;
         border-color: #a5f3fc !important;
     }
+    .hero-logo-badge {
+        width: 54px;
+        height: 54px;
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        backdrop-filter: blur(6px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
 </style>
 
 <section class="content-header">
     <div class="container-fluid">
         <div class="page-hero-teal d-flex flex-wrap align-items-center justify-content-between">
-            <div>
-                <h1 class="m-0 font-weight-bold"><i class="fas fa-users-cog mr-2"></i>User List</h1>
-                <p class="mb-0 small" style="opacity: 0.92;">Manage system accounts, roles, and approval statuses</p>
+            <div class="d-flex align-items-center" style="gap: 1rem;">
+                <div class="hero-logo-badge">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="badge badge-light text-info mb-1 px-2 py-1" style="font-size: 0.68rem; letter-spacing: 0.05em;">ACCESS CONTROL</span>
+                    <h1 class="m-0 font-weight-bold">User List</h1>
+                    <p class="mb-0 small" style="opacity: 0.92;">Manage system accounts, roles, and approval statuses</p>
+                </div>
             </div>
             <ol class="breadcrumb float-sm-right">
                 <li class="breadcrumb-item"><a href="/admin/dashboard.php">Home</a></li>

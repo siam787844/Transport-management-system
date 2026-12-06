@@ -6,6 +6,10 @@ $data = all_route();
 ?>
 
 <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+    .content-wrapper {
+        font-family: 'Outfit', sans-serif !important;
+    }
     #example1 th,
     #example1 td {
         vertical-align: middle;
@@ -31,14 +35,37 @@ $data = all_route();
         color: #92400e;
         border-color: #fde68a !important;
     }
+    .hero-logo-badge {
+        width: 54px;
+        height: 54px;
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        backdrop-filter: blur(6px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
 </style>
 
 <section class="content-header">
     <div class="container-fluid">
         <div class="page-hero-amber d-flex flex-wrap align-items-center justify-content-between">
-            <div>
-                <h1 class="m-0 font-weight-bold"><i class="fas fa-route mr-2"></i>Route List</h1>
-                <p class="mb-0 small" style="opacity: 0.92;">Manage campus transport routes, distances, and fee amounts</p>
+            <div class="d-flex align-items-center" style="gap: 1rem;">
+                <div class="hero-logo-badge">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="6" cy="19" r="3"/>
+                        <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/>
+                        <circle cx="18" cy="5" r="3"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="badge badge-light text-warning mb-1 px-2 py-1" style="font-size: 0.68rem; letter-spacing: 0.05em; color: #b45309 !important;">ROUTE NETWORK</span>
+                    <h1 class="m-0 font-weight-bold">Route List</h1>
+                    <p class="mb-0 small" style="opacity: 0.92;">Manage campus transport routes, distances, and fee amounts</p>
+                </div>
             </div>
             <ol class="breadcrumb float-sm-right">
                 <li class="breadcrumb-item"><a href="/admin/dashboard.php">Home</a></li>
