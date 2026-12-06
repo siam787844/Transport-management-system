@@ -82,7 +82,7 @@ $students = all_student();
                                                 <td>
                                                     <?php
                                                     if (!empty($row['image'])) {
-                                                        echo '<img src="../../student/' . $row['image'] . '" alt="Student Image" class="student-avatar">';
+                                                        echo '<img src="../../student/' . htmlspecialchars($row['image']) . '" alt="Student Image" class="student-avatar" onerror="this.onerror=null;this.src=\'/admin/uploads/avatar.png\';">';
                                                     } else {
                                                         echo '<img src="/admin/uploads/avatar.png" alt="Default Image" class="student-avatar">';
                                                     }
